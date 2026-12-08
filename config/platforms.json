@@ -1,0 +1,37 @@
+{
+  "verified_on": "2026-12-08",
+  "facebook": {
+    "graphVersion": "v27.0",
+    "maxHashtags": 8,
+    "pageUrl": "https://www.facebook.com/profile.php?id=61597303861946",
+    "docs": "https://developers.facebook.com/docs/video-api/guides/reels-publishing",
+    "linkComment": {
+      "enabled": true,
+      "since": "2026-12-08T00:00:00Z",
+      "message": "👉 Pide tu estudio gratuito de elegibilidad CAE en https://ayudas-cae.es · No somos un organismo público.",
+      "docs": "https://developers.facebook.com/docs/graph-api/reference/object/comments/ (permission pages_manage_engagement)"
+    }
+  },
+  "instagram": {
+    "graphVersion": "v27.0",
+    "maxHashtags": 8
+  },
+  "tiktok": {
+    "maxHashtags": 5,
+    "maxChars": 150
+  },
+  "youtube": {
+    "channelId": "UC1xb4_SpBPtNpuf9Fy7gmlA",
+    "maxHashtags": 8,
+    "sources": true,
+    "categoryId": "27",
+    "language": "es",
+    "docs": "https://developers.google.com/youtube/v3/docs/videos/insert",
+    "linkComment": {
+      "enabled": true,
+      "since": "2026-12-08T00:00:00Z",
+      "message": "👉 Pide tu estudio gratuito de elegibilidad CAE en ayudas-cae.es · No somos un organismo público.",
+      "docs": "https://developers.google.com/youtube/v3/docs/commentThreads/insert (scope youtube.force-ssl, 50 unités de quota)"
+    }
+  }
+}

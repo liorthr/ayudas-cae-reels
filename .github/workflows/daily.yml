@@ -1,0 +1,260 @@
+name: Reel quotidien
+
+on:
+  schedule:
+    # 3 Reels par jour (heure de Madrid) : 08h30 pro, 14h00 particular, 20h30 pro, PROGRAMMÉS chez Facebook/YouTube
+    # à l'heure exacte. Chaque run prépare à l'avance le prochain créneau libre (de +40 min à +36 h) : les retards
+    # des crons GitHub (parfois plusieurs heures) n'ont donc pas d'effet. 8 passages par jour (UTC), minutes peu chargées.
+    - cron: "23 0 * * *"
+    - cron: "23 3 * * *"
+    - cron: "23 6 * * *"
+    - cron: "23 9 * * *"
+    - cron: "23 12 * * *"
+    - cron: "23 15 * * *"
+    - cron: "23 18 * * *"
+    - cron: "23 21 * * *"
+    # Passages courts juste après les créneaux (hiver : 08h47, 14h17, 20h47 à Madrid ; été : 1 h plus tard) :
+    # commentaire avec le lien sous la vidéo sortie (Facebook, YouTube) et préparation si besoin.
+    - cron: "47 7 * * *"
+    - cron: "17 13 * * *"
+    - cron: "47 19 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run : tout sauf la publication"
+        type: boolean
+        default: true
+      video_id:
+        description: "Forcer une histoire (ex. cae-012), publication immédiate. Vide = prochain créneau"
+        type: string
+        default: ""
+      slot:
+        description: "Créneau : matin, midi ou soir. Vide = selon l'heure de Madrid"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reel-quotidien
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # active « -eo pipefail » : un échec avant « | tee » fait bien échouer l'étape
+
+env:
+  ENABLED_PLATFORMS: ${{ vars.ENABLED_PLATFORMS || 'facebook' }}
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+  TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'SELF_ONLY' }}
+  TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+  QUEUE_FILE: content/stories.json
+  # Histoires « volatiles » (prix, montants) : sautées si vérifiées il y a plus de N jours
+  VOLATILE_MAX_DAYS: ${{ vars.VOLATILE_MAX_DAYS || '90' }}
+  FORCE_COLOR: "0"
+
+jobs:
+  tokens:
+    name: Vérification des tokens
+    if: github.event_name != 'schedule' || contains(fromJSON('["23 9 * * *","23 21 * * *"]'), github.event.schedule)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Rafraîchir / vérifier les tokens
+        id: check
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          npx tsx scripts/check-tokens.ts 2>&1 | tee tokens.log
+      - name: Issue si token invalide ou bientôt expiré
+        if: failure() && env.DRY_RUN != 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          title="Token à renouveler"
+          body=$(printf 'Le contrôle quotidien des tokens a échoué.\n\n```\n%s\n```\n\nProcédure : docs/guide-facebook.md, étape 5 (relancer scripts/setup/meta-page-token.sh).\n\nRun : %s' "$(tail -n 30 tokens.log)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+
+  reel:
+    name: Générer et publier
+    needs: tokens
+    if: always() && (needs.tokens.result == 'success' || needs.tokens.result == 'skipped' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90 # rendu 3D logiciel (~15-25 min) + marge
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+
+      - name: Installer Node (léger, pour choisir le sujet)
+        run: npm ci --no-audit --no-fund
+
+      - name: Choisir le prochain créneau
+        id: pick
+        env:
+          SLOT: ${{ inputs.slot }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: npx tsx scripts/pick-next.ts ${{ inputs.video_id && format('--id {0}', inputs.video_id) || '' }} 2>&1 | tee -a run.log
+
+      - name: Commentaire avec le lien sous les vidéos sorties
+        continue-on-error: true
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: npx tsx scripts/comment-links.ts 2>&1 | tee -a run.log
+
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.done != 'true'
+        with: { python-version: "3.12", cache: pip }
+
+      - name: Dépendances système (ffmpeg + Chrome headless, doc Remotion Linux)
+        if: steps.pick.outputs.done != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libasound2t64 \
+            libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 >/dev/null
+
+      - name: Cache Chrome Remotion et voix
+        if: steps.pick.outputs.done != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules/.remotion
+            .cache/tts
+          key: remotion-${{ hashFiles('package-lock.json') }}-${{ hashFiles('config/voice.json') }}
+
+      - name: Installer
+        if: steps.pick.outputs.done != 'true'
+        run: |
+          pip install -q -r requirements.txt
+          npx remotion browser ensure
+
+      - name: Tests hors ligne (publishers, fausse API)
+        if: steps.pick.outputs.done != 'true'
+        run: npx tsx --test tests/publishers.mock.test.ts 2>&1 | tail -n 12
+
+      - name: Valider la file (faits, formulations interdites, sources, légendes)
+        if: steps.pick.outputs.done != 'true'
+        run: npx tsx scripts/validate-stories.ts 2>&1 | tee -a run.log
+
+      - name: Voix (Edge TTS + CTA figé)
+        if: steps.pick.outputs.done != 'true'
+        run: python scripts/tts.py --id ${{ steps.pick.outputs.id }} --queue "$QUEUE_FILE" 2>&1 | tee -a run.log
+
+      - name: Props et rendu Remotion
+        if: steps.pick.outputs.done != 'true'
+        env: { RENDER_CONCURRENCY: "2" }
+        run: |
+          npx tsx scripts/build-story-props.ts --id ${{ steps.pick.outputs.id }} 2>&1 | tee -a run.log
+          npx tsx scripts/render-story.ts --id ${{ steps.pick.outputs.id }} 2>&1 | sed "/memory/d" | tee -a run.log
+
+      - name: Contrôle qualité
+        if: steps.pick.outputs.done != 'true'
+        run: npx tsx scripts/qc.ts --id ${{ steps.pick.outputs.id }} 2>&1 | tee -a run.log
+
+      - name: Publication
+        if: steps.pick.outputs.done != 'true'
+        env:
+          SLOT: ${{ steps.pick.outputs.slot }}
+          SLOT_DATE: ${{ steps.pick.outputs.slot_date }}
+          SCHEDULE_AT: ${{ steps.pick.outputs.schedule_at }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npx tsx scripts/publish.ts --id ${{ steps.pick.outputs.id }} 2>&1 | tee -a run.log
+
+      - name: TikTok, brouillon à publier (légende à copier)
+        if: always() && steps.pick.outputs.id && hashFiles(format('out/{0}/tiktok-caption.txt', steps.pick.outputs.id)) != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cap=$(cat out/${{ steps.pick.outputs.id }}/tiktok-caption.txt)
+          msg=$(printf '**%s** (créneau ${{ steps.pick.outputs.slot }} du ${{ steps.pick.outputs.slot_date }}) : brouillon envoyé dans votre boîte de réception TikTok, à publier au moment du créneau.\n\nOuvrez TikTok > Boîte de réception > notification, collez la légende, choisissez « Tout le monde », puis Publier.\n\n```\n%s\n```' "${{ steps.pick.outputs.id }}" "$cap")
+          echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+          title="Brouillons TikTok à publier"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$msg"; else gh issue create --title "$title" --body "$msg"; fi
+
+      - name: Artifact MP4 + légendes (7 jours)
+        if: always() && steps.pick.outputs.id && steps.pick.outputs.done != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ steps.pick.outputs.id }}-${{ github.run_id }}
+          path: |
+            out/${{ steps.pick.outputs.id }}/video.mp4
+            out/${{ steps.pick.outputs.id }}/captions.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Enregistrer l'historique (commit du bot)
+        if: always() && env.DRY_RUN != 'true'
+        run: |
+          git config user.name "ayudas-cae-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp content/history.json "$RUNNER_TEMP/ours.json"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            git show origin/main:content/history.json > "$RUNNER_TEMP/theirs.json"
+            node scripts/merge-history.mjs "$RUNNER_TEMP/ours.json" "$RUNNER_TEMP/theirs.json" > content/history.json
+            git add content/history.json
+            git diff --cached --quiet && { echo "historique déjà à jour"; exit 0; }
+            git commit -q -m "Historique : ${{ steps.pick.outputs.id || 'run' }} ${{ steps.pick.outputs.slot }} ${{ steps.pick.outputs.slot_date }}"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+          exit 1
+
+      - name: Issue si la file est presque vide
+        if: always() && steps.pick.outputs.remaining && env.DRY_RUN != 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          r=${{ steps.pick.outputs.remaining }}
+          d=${{ steps.pick.outputs.remaining_days }}
+          [ "$d" -lt 10 ] || exit 0
+          title="Recharger la file de contenu"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          [ -n "$n" ] || gh issue create --title "$title" --body "Il reste $r histoire(s) dans content/stories.json, soit environ $d jour(s) a 3 videos par jour (2 pro + 1 particular). Ajoutez des histoires (validate-stories), voir README."
+
+      - name: Issue si des chiffres volatils sont à revérifier
+        if: always() && steps.pick.outputs.stale && env.DRY_RUN != 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          title="Chiffres volatils a reverifier"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          [ -n "$n" ] || gh issue create --title "$title" --body "Histoires sautees car verifiees il y a plus de $VOLATILE_MAX_DAYS jours (prix du CAE, montants) : ${{ steps.pick.outputs.stale }}. Reverifier sur les sources officielles, mettre a jour le texte et verify_date dans content/stories.json."
+
+      - name: Issue en cas d'échec
+        if: failure() && env.DRY_RUN != 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          logs=$(tail -n 60 run.log 2>/dev/null | sed -E 's/(access_token=)[^& "]+/\1***/g; s/(OAuth |Bearer )[A-Za-z0-9._|-]+/\1***/g')
+          gh issue create --title "Échec du Reel quotidien ($(date -u +%F)) : ${{ steps.pick.outputs.id }}" \
+            --body "$(printf 'Run : %s\n\nSujet : %s\n\nDernières lignes :\n```\n%s\n```\n\nRelancer : Actions > Reel quotidien > Run workflow (aucun doublon possible).' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "${{ steps.pick.outputs.id }}" "$logs")"

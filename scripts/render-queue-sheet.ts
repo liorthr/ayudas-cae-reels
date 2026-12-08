@@ -12,7 +12,7 @@ import { renderStill, selectComposition } from "@remotion/renderer";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const arg = (k: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const all = JSON.parse(fs.readFileSync(path.join(ROOT, "content/stories.json"), "utf8")).map((s: any) => s.id as string);
-const ids = arg("ids")?.split(",") ?? all;
+const ids: string[] = arg("ids")?.split(",") ?? all;
 const browserExecutable = process.env.REMOTION_BROWSER || null;
 const chromiumOptions = { gl: "swangle" as const };
 const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src/index.ts"), publicDir: path.join(ROOT, "public") });

@@ -1,0 +1,33 @@
+name: Garde-fou publications
+
+# Vérifie, indépendamment du workflow de publication, que les Reels du jour sont bien partis.
+# Si un créneau manque (cron non déclenché, run en échec…), ouvre ou complète l'Issue « Publication manquée »
+# (notification e-mail GitHub). Heures UTC, après chaque créneau de Madrid (08h30, 14h00, 20h30) et ses rattrapages.
+on:
+  schedule:
+    - cron: "41 10 * * *"
+    - cron: "41 15 * * *"
+    - cron: "51 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Vérifier les créneaux du jour
+        id: w
+        run: node scripts/watchdog.mjs ${{ github.event.schedule == '51 21 * * *' && 'soir' || github.event.schedule == '41 15 * * *' && 'midi' || 'matin' }}
+      - name: Issue « Publication manquée »
+        if: failure()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          title="Publication manquée"
+          body=$(printf '%s\n\nDerniers runs du workflow quotidien : %s\n\nRelancer sans risque de doublon : Actions > Reel quotidien > Run workflow (dry_run décoché).' "$(cat watchdog.txt)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/daily.yml")
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

@@ -1,0 +1,33 @@
+name: Admin Facebook (Ayudas CAE)
+
+# Actions ponctuelles à la main : vérifier, supprimer un Reel (ex. doublon programmé), lister les Reels programmés.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "status, delete ou upcoming"
+        type: choice
+        options: [upcoming, status, delete]
+        default: upcoming
+      video_id:
+        description: "Identifiant du Reel (pour status / delete)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  admin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: ${{ inputs.action }} ${{ inputs.video_id }}
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: npx tsx scripts/admin.ts ${{ inputs.action }} ${{ inputs.video_id }}
