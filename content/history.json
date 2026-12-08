@@ -1,1 +1,18 @@
-{ "runs": [] }
+{
+  "runs": [
+    {
+      "id": "cae-001",
+      "date": "2026-12-08",
+      "slot": "soir",
+      "platforms": {
+        "facebook": {
+          "status": "success",
+          "remoteId": "1832595854554947",
+          "url": "https://www.facebook.com/reel/1832595854554947",
+          "at": "2026-12-08T12:51:56.853Z"
+        }
+      },
+      "scheduledFor": "2026-12-08T19:30:00.000Z"
+    }
+  ]
+}
