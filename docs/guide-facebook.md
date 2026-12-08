@@ -25,6 +25,17 @@ Page : https://www.facebook.com/profile.php?id=61597303861946
 
 Une Page neuve peut avoir des fonctions limitées quelques jours, et Meta peut demander une vérification d'identité de l'admin : fais-la avant la suite.
 
+## Option rapide (recommandée) : réutiliser l'app « Permizy Reels » existante
+
+Une même app Meta peut publier sur plusieurs Pages : chaque Page a son propre token. L'app est déjà en mode Live avec les bonnes permissions : **saute les sections 2, 3 et 4** et va directement à la section 5, en choisissant l'app `Permizy Reels` dans l'Explorateur.
+
+Points d'attention :
+- **Au point 5.4, coche TOUTES les Pages : Permizy, Eco Énergie ET Ayudas CAE** (ou « toutes les Pages actuelles et futures »). Cette fenêtre remplace la liste des Pages autorisées : décocher Permizy ou Eco Énergie couperait l'accès de l'app à ces Pages et casserait leurs publications.
+- Vérifie dans **Cas d'usage > Personnaliser** que `pages_manage_engagement` est bien présente (elle sert au commentaire avec le lien).
+- Le nom de l'app n'est pas visible du public sur les Reels : seuls les admins de la Page le voient.
+- Les tokens restent séparés : Ayudas CAE est enregistré uniquement dans les secrets du repo ayudas-cae-reels, ceux de Permizy ne bougent pas.
+- Seule conséquence : si Meta restreint un jour cette app, les 3 Pages sont touchées en même temps. Il suffirait alors de créer une app dédiée (sections 2 à 4).
+
 ## 2. Compte développeur Meta
 
 1. Va sur https://developers.facebook.com et clique sur **Commencer** (*Get Started*) avec ton compte Facebook personnel.
