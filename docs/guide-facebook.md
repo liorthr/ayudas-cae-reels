@@ -83,7 +83,7 @@ gh repo clone liorthr/ayudas-cae-reels ~/ayudas-cae-reels -- -b claude/adoring-g
 cd ~/ayudas-cae-reels && ./scripts/setup/meta-page-token.sh
 ```
 
-Le script demande l'ID de l'app, la clé secrète et le token court (saisies masquées), puis l'identifiant de la Page (Entrée = `61597303861946`).
+Le script demande l'ID de l'app, la clé secrète et le token court (saisies masquées), puis l'identifiant de la Page (Entrée = `1454485187749906`, l'identifiant API de la Page ; celui de l'adresse profile.php est différent).
 Il échange le token court contre un **token de Page sans expiration**, l'affiche seulement sous forme de vérification
 (`valide = True | expire = jamais | permissions = …`) et l'enregistre avec `gh secret set FB_PAGE_ID` et `gh secret set FB_PAGE_TOKEN`.
 
@@ -95,6 +95,6 @@ Tu dois voir `FB_PAGE_ID` et `FB_PAGE_TOKEN`.
 
 ## Blocages possibles
 
-- **« Page 61597303861946 introuvable »** : la Page n'a pas été cochée au point 5.4, ou son identifiant est différent. Le script affiche alors les Pages visibles ; relance-le et indique le bon identifiant (Page > À propos > Transparence de la Page).
+- **« Page … introuvable »** : la Page n'a pas été cochée au point 5.4, ou son identifiant est différent. Le script affiche alors les Pages visibles ; relance-le et indique le bon identifiant (Page > À propos > Transparence de la Page).
 - **Permissions absentes dans l'Explorateur** : reviens au point 3.5.
 - **Token invalidé plus tard** (changement de mot de passe, admin retiré, sécurité Meta) : le contrôle quotidien ouvre une Issue « Token à renouveler ». Relance simplement les points 5.1 à 5.7.

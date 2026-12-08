@@ -10,7 +10,7 @@ gh auth status >/dev/null 2>&1 || { echo "Lancez d'abord : gh auth login"; exit 
 read -r  -p "App ID Meta (Paramètres > Général) : " APP_ID
 read -rs -p "Clé secrète de l'app (masquée) : " APP_SECRET; echo
 read -rs -p "Token utilisateur COURT copié depuis l'Explorateur de l'API Graph (masqué) : " SHORT; echo
-read -r  -p "Identifiant de la Page [61597303861946] : " WANT; WANT=${WANT:-61597303861946}
+read -r  -p "Identifiant de la Page [1454485187749906] : " WANT; WANT=${WANT:-1454485187749906}
 
 json() { python3 -c "import sys,json; d=json.load(sys.stdin); print($1)"; }
 
