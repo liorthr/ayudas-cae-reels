@@ -1,0 +1,53 @@
+{
+ "id": "web-corto",
+ "kind": "site",
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+10%",
+ "pitch": "-2Hz",
+ "text": "Entra en ayudas guion cae punto es.",
+ "duration": 2.16,
+ "sha256": "df4bc1604fda71a0aea62f353cb240627fcba30f9ecdc2c401d7c7672bb6cb47",
+ "marks": {
+  "site_ayudas": 0.518,
+  "site_guion": 0.882,
+  "site_cae": 1.189,
+  "site_es": 1.427
+ },
+ "words": [
+  {
+   "text": "Entra",
+   "start": 0.098,
+   "end": 0.427
+  },
+  {
+   "text": "en",
+   "start": 0.439,
+   "end": 0.507
+  },
+  {
+   "text": "ayudas",
+   "start": 0.518,
+   "end": 0.87
+  },
+  {
+   "text": "guion",
+   "start": 0.882,
+   "end": 1.177
+  },
+  {
+   "text": "cae",
+   "start": 1.189,
+   "end": 1.416
+  },
+  {
+   "text": "punto",
+   "start": 1.427,
+   "end": 1.78
+  },
+  {
+   "text": "es",
+   "start": 1.791,
+   "end": 2.143
+  }
+ ]
+}

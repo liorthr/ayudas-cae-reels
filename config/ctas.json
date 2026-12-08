@@ -1,39 +1,32 @@
 {
   "note": "CTA finaux en rotation. Chaque variante est un mp3 FIGÉ (assets/audio/cta-<id>.mp3) vérifié par SHA-256, jamais régénéré en production. Le mot-clé à commenter est toujours le même pour pouvoir répondre automatiquement.",
   "keyword": "AYUDAS",
-  "rotation": "2 CTA « commentaire » pour 1 CTA « site » ; jamais la même variante deux vidéos de suite (vérifié par validate-stories)",
-  "frozen": false,
+  "rotation": "3 CTA « comenta-privado » pour 1 CTA « web-corto » (champ cta de chaque histoire, vérifié par validate-stories)",
+  "frozen": true,
   "variants": [
     {
       "id": "comenta-privado",
       "kind": "comment",
       "spoken_text": "Comenta «ayudas» y te mando por privado el enlace para pedir tu estudio gratuito.",
-      "display": { "top": "Comenta", "big": "AYUDAS", "small": "y te lo mando por privado" },
-      "platforms_note": "« por privado » : possible sur Facebook (Private Replies, si permission accordée) et à la main sur TikTok ; impossible sur YouTube (pas de messages privés)"
-    },
-    {
-      "id": "comenta-obra",
-      "kind": "comment",
-      "spoken_text": "¿Tu obra puede generar CAE? Escribe «ayudas» en los comentarios y te explico cómo pedir tu estudio gratuito.",
-      "display": { "top": "Escribe en comentarios", "big": "AYUDAS", "small": "y te explico cómo pedir tu estudio" }
-    },
-    {
-      "id": "comenta-corto",
-      "kind": "comment",
-      "spoken_text": "¿Quieres saber si tu proyecto encaja? Comenta «ayudas» y te respondo.",
-      "display": { "top": "Comenta", "big": "AYUDAS", "small": "y te respondo" }
-    },
-    {
-      "id": "web-estudio",
-      "kind": "site",
-      "spoken_text": "¿Tu obra puede generar CAE? Pide tu estudio gratuito y sin compromiso. Entra en ayudas guion cae punto es.",
-      "display": { "top": "Estudio gratuito y sin compromiso", "big": "ayudas-cae.es" }
+      "display": {
+        "top": "Comenta",
+        "big": "AYUDAS",
+        "small": "y te lo mando por privado"
+      }
     },
     {
       "id": "web-corto",
       "kind": "site",
       "spoken_text": "Entra en ayudas guion cae punto es.",
-      "display": { "top": "Más información", "big": "ayudas-cae.es" }
+      "display": {
+        "top": "Más información",
+        "big": "ayudas-cae.es"
+      }
     }
-  ]
+  ],
+  "ratio": {
+    "comenta-privado": 3,
+    "web-corto": 1
+  },
+  "validated": "2026-12-08, choix utilisateur ; réponses aux commentaires faites à la main"
 }

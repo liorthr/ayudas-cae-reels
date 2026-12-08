@@ -1,14 +1,20 @@
 {
   "engine": "edge-tts",
   "voice": "es-ES-AlvaroNeural",
-  "rate": "+0%",
-  "pitch": "+0Hz",
+  "rate": "+10%",
+  "pitch": "-2Hz",
   "pause_before_cta_ms": 250,
   "target_lufs": -16,
   "true_peak_db": -1.5,
   "sample_rate": 48000,
   "min_total_s": 45,
   "max_total_s": 65,
-  "status": "EN ATTENTE DE VALIDATION (étape 2) : voix et vitesse à confirmer à l'écoute",
-  "fallback_note": "Aucun repli automatique de voix. Changer de voix = regénérer TOUS les CTA (scripts/make_cta.py --force)."
+  "fallback_note": "Aucun repli automatique de voix. Changer de voix = regénérer TOUS les CTA (scripts/make_cta.py --force).",
+  "validated": "2026-12-08 : es-ES-AlvaroNeural +10 % / -2 Hz (« alvaro dinámico »), choix utilisateur",
+  "tested": {
+    "es-ES-AlvaroNeural +0%": "rejetée : un peu lente",
+    "es-ES-AlvaroNeural +10% -2Hz": "RETENUE",
+    "en-US-AndrewMultilingualNeural": "rejetée : accent non espagnol",
+    "it-IT-GiuseppeMultilingualNeural": "rejetée : accent non espagnol"
+  }
 }

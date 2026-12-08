@@ -1,0 +1,85 @@
+{
+ "id": "comenta-privado",
+ "kind": "comment",
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+10%",
+ "pitch": "-2Hz",
+ "text": "Comenta «ayudas» y te mando por privado el enlace para pedir tu estudio gratuito.",
+ "duration": 4.56,
+ "sha256": "4414899cdb3514c05071a990912d0d451575bef93c4ede9111a9e0ce189ece53",
+ "marks": {
+  "keyword": 0.893
+ },
+ "words": [
+  {
+   "text": "Comenta",
+   "start": 0.098,
+   "end": 0.598
+  },
+  {
+   "text": "ayudas",
+   "start": 0.893,
+   "end": 1.348
+  },
+  {
+   "text": "y",
+   "start": 1.598,
+   "end": 1.62
+  },
+  {
+   "text": "te",
+   "start": 1.632,
+   "end": 1.723
+  },
+  {
+   "text": "mando",
+   "start": 1.734,
+   "end": 1.973
+  },
+  {
+   "text": "por",
+   "start": 1.984,
+   "end": 2.132
+  },
+  {
+   "text": "privado",
+   "start": 2.143,
+   "end": 2.461
+  },
+  {
+   "text": "el",
+   "start": 2.473,
+   "end": 2.541
+  },
+  {
+   "text": "enlace",
+   "start": 2.552,
+   "end": 2.905
+  },
+  {
+   "text": "para",
+   "start": 2.916,
+   "end": 3.098
+  },
+  {
+   "text": "pedir",
+   "start": 3.109,
+   "end": 3.382
+  },
+  {
+   "text": "tu",
+   "start": 3.393,
+   "end": 3.507
+  },
+  {
+   "text": "estudio",
+   "start": 3.518,
+   "end": 3.859
+  },
+  {
+   "text": "gratuito",
+   "start": 3.87,
+   "end": 4.495
+  }
+ ]
+}
