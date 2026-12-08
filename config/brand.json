@@ -1,0 +1,25 @@
+{
+  "name": "ayudas-cae.es",
+  "site": "ayudas-cae.es",
+  "url": "https://ayudas-cae.es",
+  "style": "papier découpé 2D (carton, kraft, ombres portées douces, parallaxe, pop-up)",
+  "colors": {
+    "green": "#2fa35b",
+    "greenDark": "#1f7a42",
+    "greenLight": "#bfe5c8",
+    "sky": "#8cc8ee",
+    "skyDark": "#4f9fd3",
+    "skyLight": "#d6edfa",
+    "bulb": "#ffcf33",
+    "bulbDark": "#e8a800",
+    "bulbLight": "#fff1b8",
+    "kraft": "#c99e68",
+    "kraftDark": "#9c7442",
+    "kraftLight": "#e6c999",
+    "paper": "#f7f0e1",
+    "ink": "#2a2622",
+    "white": "#ffffff",
+    "alert": "#d4553a"
+  },
+  "font": { "family": "Baloo 2", "weights": ["600", "700", "800"] }
+}
