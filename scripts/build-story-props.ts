@@ -38,7 +38,8 @@ const ends = segs.map((_: any, i: number) => (i < segs.length - 1 ? starts[i + 1
 /** Instant où un mot (déclencheur) est prononcé dans un segment ; début du segment sinon. */
 const wordAt = (si: number, label?: string) => {
   if (!label) return starts[si];
-  const w = words.find((w: any) => w.pos >= segs[si].a && w.pos < segs[si].b && norm(w.raw) === norm(label));
+  // Edge regroupe parfois un nombre et le mot suivant (« 150 kilovatios ») : on compare chaque partie
+  const w = words.find((w: any) => w.pos >= segs[si].a && w.pos < segs[si].b && w.raw.split(/\s+/).some((p: string) => norm(p) === norm(label)));
   if (!w) throw new Error(`déclencheur « ${label} » absent du segment ${segs[si].beat}`);
   return w.start;
 };
