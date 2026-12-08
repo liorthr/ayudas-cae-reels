@@ -27,7 +27,7 @@ if (needsMeta) {
       if (!d.is_valid) problems.push(`token Facebook invalide${d.error?.message ? ` (${d.error.message})` : ""}`);
       if (d.expires_at && d.expires_at - now < DAYS * 86400) problems.push(`token Facebook expire le ${fmt(d.expires_at)}`);
       if (d.data_access_expires_at && d.data_access_expires_at - now < DAYS * 86400) problems.push(`accès aux données Facebook expire le ${fmt(d.data_access_expires_at)}`);
-      for (const s of ["pages_manage_posts", "pages_read_engagement", "pages_show_list"]) if (d.scopes && !d.scopes.includes(s)) problems.push(`permission manquante : ${s}`);
+      for (const s of ["pages_manage_posts", "pages_read_engagement", "pages_show_list", "pages_manage_engagement"]) if (d.scopes && !d.scopes.includes(s)) problems.push(`permission manquante : ${s}`);
       if (platforms.includes("instagram")) for (const s of ["instagram_basic", "instagram_content_publish"]) if (d.scopes && !d.scopes.includes(s)) problems.push(`permission manquante : ${s}`);
       if (d.profile_id && process.env.FB_PAGE_ID && d.profile_id !== process.env.FB_PAGE_ID) problems.push("le token ne correspond pas à FB_PAGE_ID");
     } catch (e: any) {

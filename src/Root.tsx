@@ -4,6 +4,7 @@ import "./font";
 import { Preview3D } from "./stills/Preview3D";
 import { SceneStill } from "./stills/SceneStill";
 import { MascotVariantStill, MascotCompare, DecorStill } from "./stills/StyleStills";
+import { ProfilePic, FacebookCover, YoutubeBanner } from "./stills/BrandStills";
 import { StoryVideo, type StoryProps } from "./StoryVideo";
 
 export const FPS = 30;
@@ -22,6 +23,9 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="StoryVideo" component={StoryVideo} width={1080} height={1920} fps={FPS} durationInFrames={450} defaultProps={SAMPLE}
       calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(props.totalDuration * FPS) })} />
+    <Still id="ProfilePic" component={ProfilePic} width={1080} height={1080} />
+    <Still id="FacebookCover" component={FacebookCover} width={1640} height={856} />
+    <Still id="YoutubeBanner" component={YoutubeBanner} width={2560} height={1440} />
     <Still id="MascotA" component={MascotVariantStill} width={1080} height={1350} defaultProps={{ variant: "A" as const }} />
     <Still id="MascotB" component={MascotVariantStill} width={1080} height={1350} defaultProps={{ variant: "B" as const }} />
     <Still id="MascotC" component={MascotVariantStill} width={1080} height={1350} defaultProps={{ variant: "C" as const }} />

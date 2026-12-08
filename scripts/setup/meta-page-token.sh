@@ -22,12 +22,12 @@ LONG=$(curl -fsS -G "https://graph.facebook.com/$V/oauth/access_token" \
 # 2. Token de Page (sans date d'expiration lorsqu'il vient d'un token utilisateur longue durée)
 ACCOUNTS=$(curl -fsS -G "https://graph.facebook.com/$V/me/accounts" --data-urlencode "access_token=$LONG")
 PAGE_ID=$(echo "$ACCOUNTS" | WANT="$WANT" python3 -c "import sys,json,os; d=json.load(sys.stdin)['data']; p=[x for x in d if x['id']==os.environ['WANT']]; print(p[0]['id'] if p else '')")
-[ -n "$PAGE_ID" ] || { echo "Page $WANT introuvable parmi les Pages de ce compte. Pages visibles : $(echo "$ACCOUNTS" | python3 -c "import sys,json; print(', '.join(x['name'] for x in json.load(sys.stdin)['data']))")"; exit 1; }
+[ -n "$PAGE_ID" ] || { echo "Page $WANT introuvable parmi les Pages de ce compte. Pages visibles : $(echo "$ACCOUNTS" | python3 -c "import sys,json; print(', '.join(x['name']+' ('+x['id']+')' for x in json.load(sys.stdin)['data']) or 'aucune (cochez la Page dans la fenêtre Facebook)')")"; exit 1; }
 PAGE_TOKEN=$(echo "$ACCOUNTS" | PAGE_ID="$PAGE_ID" python3 -c "import sys,json,os; print([x for x in json.load(sys.stdin)['data'] if x['id']==os.environ['PAGE_ID']][0]['access_token'])")
 
 # 3. Vérification (sans afficher le token)
 curl -fsS -G "https://graph.facebook.com/$V/debug_token" --data-urlencode "input_token=$PAGE_TOKEN" --data-urlencode "access_token=$PAGE_TOKEN" \
-  | python3 -c "import sys,json; d=json.load(sys.stdin)['data']; print('Token de Page : valide =',d.get('is_valid'),'| expire =', d.get('expires_at') or 'jamais','| permissions =', ','.join(d.get('scopes',[])))"
+  | python3 -c "import sys,json; d=json.load(sys.stdin)['data']; print('Token de Page : valide =',d.get('is_valid'),'| expire =', d.get('expires_at') or 'jamais','| permissions =', ','.join(d.get('scopes',[]))); m=[x for x in ['pages_show_list','pages_read_engagement','pages_manage_posts','pages_manage_engagement'] if x not in d.get('scopes',[])]; sys.exit('ERREUR : permission(s) manquante(s) : '+', '.join(m)+'. Regenerez le token dans l Explorateur en les cochant, puis relancez.' if m or not d.get('is_valid') else 0)"
 
 # 4. Enregistrement dans GitHub Secrets
 printf '%s' "$PAGE_ID"    | gh secret set FB_PAGE_ID

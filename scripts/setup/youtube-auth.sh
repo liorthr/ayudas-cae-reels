@@ -13,7 +13,7 @@ STATE=$(python3 -c "import secrets; print(secrets.token_urlsafe(16))")
 URL=$(CID="$CID" RU="$RU" SC="$SCOPES" ST="$STATE" python3 -c "import os,urllib.parse as u; print('https://accounts.google.com/o/oauth2/v2/auth?'+u.urlencode({'client_id':os.environ['CID'],'redirect_uri':os.environ['RU'],'response_type':'code','scope':os.environ['SC'],'access_type':'offline','prompt':'consent','state':os.environ['ST']}))")
 echo
 echo "Une page Google va s'ouvrir : choisissez le compte qui gère la chaîne YouTube Ayudas CAE (et la chaîne Ayudas CAE si on vous le demande), puis autorisez."
-echo "Si Google affiche « Cette application n'a pas été validée » : Paramètres avancés > Accéder à <nom de votre app> (c'est votre propre app)."
+echo "Si Google affiche « Cette application n'a pas été validée » : Paramètres avancés > Accéder à Ayudas CAE Studio (c'est votre propre app)."
 open "$URL" 2>/dev/null || xdg-open "$URL" 2>/dev/null || echo "Ouvrez ce lien : $URL"
 # Petit serveur local qui récupère le code de retour (une seule requête), sans rien afficher
 CODE=$(ST="$STATE" PORT="$PORT" python3 - <<'PY'
