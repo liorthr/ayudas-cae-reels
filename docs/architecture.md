@@ -22,17 +22,16 @@ Tout le contenu publié est en **espagnol d'Espagne (tutoiement)** ; le code et 
 | Scripts de connexion qui écrivent directement dans les secrets | `scripts/setup/*.sh` | jamais de secret dans le chat ni sur le disque |
 | Journaux expurgés | `publishers/http.ts` (`redact`) | identique |
 
-## 2. Ce qui change : le rendu « papier découpé » 2D
+## 2. Ce qui change : décors 3D + mascotte papier 2D (choix validé le 2026-12-08)
 
-- **Plus de three.js / GL logiciel** : tout est SVG + HTML dans Remotion. Rendu d'une image fixe : < 1 s en local ;
-  objectif sur GitHub Actions : **< 8 min par vidéo** (contre 15-25 min en 3D sur permizy). Mesuré à l'étape 3.
-- **Textures précalculées** (`scripts/make_textures.py` → `public/textures/*.png`) : grain, fibres kraft, carton ondulé,
-  posées en `multiply`. Aucun filtre de bruit calculé à chaque image (c'est ce qui coûte cher en SVG).
-- **Ombres portées douces** : 3 niveaux (`sh1` posé, `sh2` surélevé, `sh3` pop-up).
-- **Parallaxe** : chaque décor = 4 calques (ciel 0,15 · collines 0,35 · bâtiment 0,7 · premier plan 1) qui glissent à des vitesses différentes.
-- **Pop-up** : le bâtiment se déplie depuis le sol au début ; les cartes se déplient (pli central) sur leur mot déclencheur.
-- **Mascotte « Toño »** : marionnette à attaches parisiennes (rivets visibles aux épaules et coudes). Animée par pose,
-  ouverture de bouche synchronisée sur la voix, clignement, ampoule qui s'allume sur les mots clés.
+- **Décors en 3D** comme permizy : bloc de terrain découpé « comme un gâteau », caméra continue qui glisse d'un plan à l'autre
+  sur les étapes de l'histoire, ombres douces. GL logiciel « swangle », dpr 0,7, ombres 1024 (leçons de permizy).
+  Aperçu de 10 s : 30 s de rendu en local (4 cœurs) ; une vidéo de 60 s devrait prendre ~3 min en local, à mesurer sur GitHub à l'étape 3.
+- **Toño, variante A « redondo »**, reste en **papier découpé 2D** devant la 3D (calque HTML/SVG au-dessus du canevas) :
+  marionnette à attaches parisiennes, bouche synchronisée sur la voix, clignement, ampoule qui s'allume avec les LED.
+- **Habillage papier** : cartes `regla / checklist / cifra` en papier texturé qui se déplient (pop-up) sur leur mot déclencheur,
+  sous-titres mot à mot sur une bande de papier jaune, pastille `ayudas-cae.es` en papier vert.
+- **Textures** : 3D = textures dessinées par le code (comme permizy) ; habillage 2D = textures PNG précalculées (`scripts/make_textures.py`).
 - **Police locale** : Baloo 2 (OFL) dans `public/fonts/`, sous-ensemble latin : á é í ó ú ü ñ ¿ ¡ € vérifiés à l'écran.
 
 ### Décors prévus (un par sujet, jamais deux fois de suite)
