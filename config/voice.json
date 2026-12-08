@@ -1,0 +1,14 @@
+{
+  "engine": "edge-tts",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "pause_before_cta_ms": 250,
+  "target_lufs": -16,
+  "true_peak_db": -1.5,
+  "sample_rate": 48000,
+  "min_total_s": 45,
+  "max_total_s": 65,
+  "status": "EN ATTENTE DE VALIDATION (étape 2) : voix et vitesse à confirmer à l'écoute",
+  "fallback_note": "Aucun repli automatique de voix. Changer de voix = regénérer TOUS les CTA (scripts/make_cta.py --force)."
+}
