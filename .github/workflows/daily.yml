@@ -58,7 +58,8 @@ env:
 jobs:
   tokens:
     name: Vérification des tokens
-    if: github.event_name != 'schedule' || contains(fromJSON('["23 9 * * *","23 21 * * *"]'), github.event.schedule)
+    # Interrupteur général : les passages programmés ne font rien tant que la variable PUBLISHING_ENABLED n'est pas « true »
+    if: (github.event_name != 'schedule' || vars.PUBLISHING_ENABLED == 'true') && (github.event_name != 'schedule' || contains(fromJSON('["23 9 * * *","23 21 * * *"]'), github.event.schedule))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -94,7 +95,7 @@ jobs:
   reel:
     name: Générer et publier
     needs: tokens
-    if: always() && (needs.tokens.result == 'success' || needs.tokens.result == 'skipped' || github.event_name == 'workflow_dispatch')
+    if: always() && (github.event_name != 'schedule' || vars.PUBLISHING_ENABLED == 'true') && (needs.tokens.result == 'success' || needs.tokens.result == 'skipped' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 90 # rendu 3D logiciel (~15-25 min) + marge
     steps:
