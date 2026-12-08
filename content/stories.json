@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cae-001",
+    "audience": "particular",
+    "ficha": "RES022",
+    "topic": "aislamiento-desvan",
+    "scene": { "building": "casa", "variant": 0, "sky": "despejado", "ground": "cesped", "seed": 7 },
+    "work": { "kind": "aislamiento", "beat": "ejemplo", "trigger": "coloca" },
+    "cta": "comenta-privado",
+    "segments": [
+      { "beat": "hook", "mascot": "pointe", "text": "¿Tu desván no tiene aislamiento? Por ahí se escapa calor de tu casa." },
+      { "beat": "problema", "mascot": "reflechit", "text": "En invierno, la calefacción trabaja más. En verano, la planta de arriba se convierte en un horno." },
+      { "beat": "regla", "mascot": "explique", "text": "Aislar un desván no habitable puede generar Certificados de Ahorro Energético. Es la ficha RES022 del catálogo oficial. Y cada CAE equivale a un kilovatio hora de energía final ahorrada.",
+        "cards": [
+          { "kind": "rule", "top": "Ficha RES022", "big": "Desván no habitable", "small": "aislarlo puede generar CAE" },
+          { "word": "equivale", "kind": "cifra", "big": "1 CAE = 1 kWh", "small": "de energía final ahorrada", "source": "Real Decreto 36/2023" }
+        ] },
+      { "beat": "ejemplo", "mascot": "pointe", "text": "Así funciona: un profesional coloca el aislamiento sobre el suelo del desván. Un verificador acreditado comprueba el ahorro, y tú cedes ese ahorro a cambio de un pago en euros por kilovatio hora.",
+        "cards": [
+          { "kind": "checklist", "items": [ { "label": "Aislamiento colocado", "word": "aislamiento" }, { "label": "Verificador acreditado", "word": "verificador" }, { "label": "Cedes el ahorro", "word": "cedes" } ] }
+        ] },
+      { "beat": "conclusion", "mascot": "explique", "text": "Ojo: consulta antes de firmar el presupuesto, porque el orden de los pasos importa. Los CAE reducen el coste de la obra, pero no la pagan entera.",
+        "cards": [
+          { "kind": "rule", "top": "Antes de empezar", "big": "Consulta antes de firmar", "small": "los CAE no pagan toda la obra" }
+        ] }
+    ],
+    "captions": {
+      "facebook": "¿Tu desván no tiene aislamiento? Aislar un desván no habitable puede generar Certificados de Ahorro Energético (ficha RES022). Un verificador acreditado comprueba el ahorro y tú lo cedes a cambio de un pago en €/kWh. Los CAE reducen el coste de la obra, no la pagan entera. Comenta AYUDAS y te mando el enlace para pedir tu estudio gratuito. No somos un organismo público. ayudas-cae.es",
+      "instagram": "¿Tu desván no tiene aislamiento? Aislarlo puede generar CAE (ficha RES022). Comenta AYUDAS y te mando el enlace para tu estudio gratuito. No somos un organismo público. ayudas-cae.es",
+      "tiktok": "Aislar tu desván puede generar CAE. Comenta AYUDAS y te mando el enlace. No somos un organismo público. ayudas-cae.es"
+    },
+    "hashtags": ["#CAE", "#AhorroEnergetico", "#Aislamiento", "#EficienciaEnergetica", "#Vivienda", "#Reformas"],
+    "source": "https://ayudas-cae.es/fichas-cae/ ; https://ayudas-cae.es/",
+    "volatile": false,
+    "verify_date": "2026-12-08"
+  }
+]

@@ -83,14 +83,14 @@ const Forklift: React.FC<{ p: V3; k: number }> = ({ p, k }) => (
   </group>
 );
 
-export const Nave3D: React.FC<{ lamps: number; t: number }> = ({ lamps, t }) => {
+export const Nave3D: React.FC<{ lamps: number; t: number; bare?: boolean }> = ({ lamps, t, bare = false }) => {
   const wall = useMemo(() => new THREE.MeshStandardMaterial({ map: corrugated(C.wall), roughness: 0.8 }), []);
   const floor = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteFloor(), roughness: 0.9 }), []);
   const L = (i: number) => clamp01(lamps * 6 - i);
   const teeth = 5, tw = NW / teeth;
   return (
     <group>
-      <Ground />
+      {!bare && <Ground />}
       {/* Dalle intérieure */}
       <mesh position={[NX, 0.13, NZ]} material={floor} receiveShadow><boxGeometry args={[NW, 0.06, ND]} /></mesh>
       {/* Murs : fond + côtés (façade avant ouverte) */}
@@ -124,6 +124,7 @@ export const Nave3D: React.FC<{ lamps: number; t: number }> = ({ lamps, t }) => 
       <Pallet p={[1.2, 0.15, NZ + 0.6]} n={4} />
       <Pallet p={[2.6, 0.15, NZ + 1.4]} n={3} />
       <Forklift p={[-0.8, 0.15, NZ + 1.6]} k={clamp01(Math.sin(t * 0.6) * 0.5 + 0.5)} />
+      {!bare && (<>
       {/* Extérieur : arbres, haies, camionnette, collines lointaines */}
       <Tree p={[-9.2, 0.1, -5.5]} s={1.2} />
       <Tree p={[9.4, 0.1, -4.8]} s={1.35} />
@@ -139,6 +140,7 @@ export const Nave3D: React.FC<{ lamps: number; t: number }> = ({ lamps, t }) => 
       {[[-30, -42, 15], [4, -50, 19], [33, -40, 14]].map(([x, z, r], i) => (
         <mesh key={i} position={[x, -r * 0.55, z]} scale={[1.6, 0.6, 1]}><sphereGeometry args={[r, 24, 16]} /><meshStandardMaterial color="#a6c79b" roughness={1} /></mesh>
       ))}
+      </>)}
     </group>
   );
 };
