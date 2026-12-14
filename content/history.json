@@ -583,7 +583,19 @@
           "at": "2026-12-13T07:47:27.155Z"
         }
       },
-      "scheduledFor": "2026-12-14T19:30:00.000Z"
+      "scheduledFor": "2026-12-14T19:30:00.000Z",
+      "comments": {
+        "facebook": {
+          "id": "1504318378509666_1842011753739521",
+          "attempts": 1,
+          "at": "2026-12-14T19:42:59.305Z"
+        },
+        "youtube": {
+          "id": "UgzlvGJrYaaYoqSqfcJ4AaABAg",
+          "attempts": 1,
+          "at": "2026-12-14T19:43:00.551Z"
+        }
+      }
     },
     {
       "id": "cae-021",
@@ -644,6 +656,26 @@
         }
       },
       "scheduledFor": "2026-12-15T19:30:00.000Z"
+    },
+    {
+      "id": "cae-024",
+      "date": "2026-12-16",
+      "slot": "matin",
+      "platforms": {
+        "facebook": {
+          "status": "success",
+          "remoteId": "1503045032892670",
+          "url": "https://www.facebook.com/reel/1503045032892670",
+          "at": "2026-12-14T19:49:38.699Z"
+        },
+        "youtube": {
+          "status": "success",
+          "remoteId": "VSefiGJqNms",
+          "url": "https://www.youtube.com/shorts/VSefiGJqNms",
+          "at": "2026-12-14T19:49:41.245Z"
+        }
+      },
+      "scheduledFor": "2026-12-16T07:30:00.000Z"
     }
   ]
 }
