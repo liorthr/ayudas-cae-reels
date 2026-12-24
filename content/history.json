@@ -1511,7 +1511,19 @@
           "at": "2026-12-23T01:39:55.229Z"
         }
       },
-      "scheduledFor": "2026-12-24T13:00:00.000Z"
+      "scheduledFor": "2026-12-24T13:00:00.000Z",
+      "comments": {
+        "facebook": {
+          "id": "1186694744329708_3067586556907921",
+          "attempts": 1,
+          "at": "2026-12-24T14:09:57.679Z"
+        },
+        "youtube": {
+          "id": "UgyjphDpnxh5ARPWkqF4AaABAg",
+          "attempts": 1,
+          "at": "2026-12-24T14:09:58.322Z"
+        }
+      }
     },
     {
       "id": "cae-049",
