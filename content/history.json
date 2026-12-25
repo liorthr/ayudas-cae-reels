@@ -1636,6 +1636,26 @@
         }
       },
       "scheduledFor": "2026-12-26T07:30:00.000Z"
+    },
+    {
+      "id": "cae-053",
+      "date": "2026-12-26",
+      "slot": "midi",
+      "platforms": {
+        "facebook": {
+          "status": "success",
+          "remoteId": "1887537842590633",
+          "url": "https://www.facebook.com/reel/1887537842590633",
+          "at": "2026-12-25T01:37:20.200Z"
+        },
+        "youtube": {
+          "status": "success",
+          "remoteId": "sgJlFIZ3mQ0",
+          "url": "https://www.youtube.com/shorts/sgJlFIZ3mQ0",
+          "at": "2026-12-25T01:37:22.194Z"
+        }
+      },
+      "scheduledFor": "2026-12-26T13:00:00.000Z"
     }
   ]
 }
